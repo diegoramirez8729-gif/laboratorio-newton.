@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+:root{--navy:#10243a;--navy2:#183754;--blue:#2879b9;--ink:#203246;--muted:#6b7b8c;--line:#e1e8ef;--bg:#f4f7fa;--white:#fff;font-family:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink)}
+a{text-decoration:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px max(5vw,calc((100vw - 1180px)/2));background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;color:#fff}
+.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#214d70;color:#9bd4ff;font:800 24px Manrope,sans-serif}
+.brand-text small,.brand-text strong{display:block}
+.brand-text small{font-size:9px;letter-spacing:.14em;color:#9ec7e5;font-weight:700}
+.brand-text strong{font:800 17px Manrope,sans-serif;margin-top:3px}
+.top-tag{font-size:10px;letter-spacing:.12em;font-weight:700;color:#c1d1df}
+main{width:min(1120px,92%);margin:auto}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;min-height:420px;padding:55px 0 48px}
+.eyebrow{margin:0;color:var(--blue);font-size:10px;font-weight:700;letter-spacing:.15em}
+h1{margin:12px 0 18px;color:var(--navy);font:800 clamp(36px,5.5vw,60px)/1.12 Manrope,sans-serif;letter-spacing:-.04em}
+h1 span{color:var(--blue)}
+.description{max-width:520px;margin:0;color:var(--muted);font-size:16px;line-height:1.75}
+.start-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin-top:25px;padding:14px 21px;border-radius:10px;background:var(--blue);color:white;font-size:14px;font-weight:700;box-shadow:0 8px 20px #2879b925;transition:transform .2s,background .2s}
+.start-button:hover{transform:translateY(-2px);background:#1e659f}
+.start-button span{font-size:20px;line-height:1}
+.small-note{margin:13px 0 0;color:#8997a5;font-size:11px}
+.hero-art{position:relative;display:grid;place-items:center;min-height:300px;overflow:hidden;border:1px solid #dce8f2;border-radius:24px;background:linear-gradient(145deg,#fff,#eaf4fc)}
+.orbit{position:absolute;border:1px solid #b7d8f0;border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:300px;height:150px}
+.orbit-two{width:250px;height:245px;transform:rotate(40deg)}
+.planet{display:grid;place-items:center;width:120px;height:120px;border-radius:34px;background:linear-gradient(135deg,#2879b9,#183754);color:#bde4ff;font:800 58px Manrope,sans-serif;box-shadow:0 22px 45px #18375435;transform:rotate(-8deg)}
+.floating-dot{position:absolute;width:17px;height:17px;border-radius:50%;background:#ed9840;box-shadow:0 0 0 7px #ed98401c}
+.dot-one{top:65px;right:75px}.dot-two{bottom:62px;left:75px;width:11px;height:11px;background:#8265c7;box-shadow:0 0 0 7px #8265c71c}
+.formula{position:absolute;right:24px;bottom:22px;padding:9px 13px;border:1px solid #d6e7f4;border-radius:8px;background:#fff;color:var(--blue);font-weight:800;font-size:13px}
+.video-section{padding:35px 0 55px}
+.section-heading{text-align:center;margin-bottom:24px}
+.section-heading h2{margin:8px 0;color:var(--navy);font:800 clamp(24px,3.5vw,34px) Manrope,sans-serif}
+.section-heading p:last-child{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.video-frame{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#0b1724;box-shadow:0 14px 35px #10243a12}
+.video-frame video,.video-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#0b1724}.video-frame iframe{height:100%;min-height:260px}
+.bottom-action{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:27px 0 0}
+.bottom-action p{margin:0;color:var(--navy);font-weight:700;font-size:15px}
+.bottom-action .start-button{margin:0}
+footer{text-align:center;padding:20px;background:var(--navy);color:#c1d1df;font-size:12px}
+.home-link{margin-right:12px;padding:8px 12px;border:1px solid #ffffff30;border-radius:8px;color:#c1d1df;font-size:12px;font-weight:700;white-space:nowrap}
+.topbar .home-link{margin-right:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 0 35px;gap:25px}.hero-art{min-height:240px}.top-tag{display:none}.description{font-size:14px}.video-section{padding-top:25px}.video-frame{border-radius:12px}.bottom-action{flex-direction:column;gap:12px}.bottom-action .start-button{margin:0}}

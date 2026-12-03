@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>Simulador | Laboratorio de Newton</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="home-link" href="index.html" aria-label="Volver al inicio">← Inicio</a>
+    <div class="brand-mark" aria-hidden="true">N</div>
+    <div>
+      <p class="eyebrow">PROYECTO DE FÍSICA</p>
+      <h1>Laboratorio de Newton</h1>
+      <p class="subtitle">Explora las tres leyes de newton</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow accent">Diego Ramirez · Marco Olvera · Danae Garcia</p>
+        <h2>Aprende experimentando</h2>
+        <p>Elige una ley, modifica las variables y observa cómo responden los objetos.</p>
+      </div>
+      <div class="intro-symbol" aria-hidden="true">⚛</div>
+    </section>
+
+    <nav class="tabs" aria-label="Seleccionar ley de Newton">
+      <button class="tab active" data-tab="inercia" aria-selected="true">
+        <span class="tab-number">01</span><span><strong>Primera ley</strong><small>Inercia</small></span>
+      </button>
+      <button class="tab" data-tab="dinamica" aria-selected="false">
+        <span class="tab-number">02</span><span><strong>Segunda ley</strong><small>Dinámica</small></span>
+      </button>
+      <button class="tab" data-tab="accion" aria-selected="false">
+        <span class="tab-number">03</span><span><strong>Tercera ley</strong><small>Acción y reacción</small></span>
+      </button>
+    </nav>
+
+    <!-- PRIMERA LEY -->
+    <section class="panel active" id="panel-inercia">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow accent">EXPERIMENTO 01</p>
+          <h2>Primera ley: ley de la inercia</h2>
+          <p>Un objeto conserva su estado de reposo o de movimiento rectilíneo uniforme si la fuerza neta sobre él es cero.</p>
+        </div>
+        <span class="law-badge">ΣF = 0 → velocidad constante</span>
+      </div>
+
+      <div class="experiment-grid">
+        <div class="visual-card">
+          <div class="visual-top"><span>PISTA DE MOVIMIENTO</span><span class="live-indicator"><i></i> SIMULACIÓN</span></div>
+          <canvas id="canvas-inercia" aria-label="Animación de un carrito sobre una pista"></canvas>
+          <div class="legend"><span><i class="legend-dot blue"></i> Carrito</span><span><i class="legend-line"></i> Dirección del movimiento</span></div>
+        </div>
+        <aside class="control-card">
+          <h3>Controles</h3>
+          <div class="control-group">
+            <div class="control-label"><label for="inercia-masa">Masa del carrito</label><output id="inercia-masa-out">5 kg</output></div>
+            <input id="inercia-masa" type="range" min="1" max="20" value="5" step="1">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="inercia-fuerza">Fuerza aplicada</label><output id="inercia-fuerza-out">10 N</output></div>
+            <input id="inercia-fuerza" type="range" min="-20" max="20" value="10" step="1">
+            <p class="hint">Los valores negativos empujan hacia la izquierda.</p>
+          </div>
+          <label class="switch-row" for="inercia-friccion">
+            <span><strong>Activar fricción</strong><small>Simula una fuerza que reduce la velocidad.</small></span>
+            <input id="inercia-friccion" type="checkbox">
+          </label>
+          <div class="button-row">
+            <button class="button primary" id="inercia-start">Aplicar fuerza</button>
+            <button class="button secondary" id="inercia-pause">Pausar</button>
+            <button class="button ghost" id="inercia-reset">Reiniciar</button>
+          </div>
+          <div class="readout">
+            <span>Estado del carrito</span>
+            <strong id="inercia-estado">En reposo</strong>
+            <div class="readout-line"><span>Velocidad</span><b id="inercia-velocidad">0.00 m/s</b></div>
+            <div class="readout-line"><span>Fuerza neta</span><b id="inercia-fuerza-neta">0 N</b></div>
+          </div>
+        </aside>
+      </div>
+      <div class="learning-note">
+        <span class="note-icon">i</span>
+        <p><strong>¿Qué debes observar?</strong> Al aplicar una fuerza, el carrito cambia su velocidad. Cuando la fuerza neta vuelve a cero y no hay fricción, continúa moviéndose a velocidad constante. La inercia es la tendencia de los cuerpos a resistir cambios en su movimiento.</p>
+      </div>
+    </section>
+
+    <!-- SEGUNDA LEY -->
+    <section class="panel" id="panel-dinamica">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow accent">EXPERIMENTO 02</p>
+          <h2>Segunda ley: ley fundamental de la dinámica</h2>
+          <p>La aceleración de un objeto depende de la fuerza neta aplicada y de su masa.</p>
+        </div>
+        <span class="law-badge">F = m × a</span>
+      </div>
+
+      <div class="experiment-grid">
+        <div class="visual-card">
+          <div class="visual-top"><span>PISTA DE MOVIMIENTO</span><span class="live-indicator"><i></i> SIMULACIÓN</span></div>
+          <canvas id="canvas-dinamica" aria-label="Animación de un carrito acelerando por una fuerza"></canvas>
+          <div class="legend"><span><i class="legend-dot blue"></i> Carrito</span><span><i class="legend-line orange"></i> Fuerza aplicada</span></div>
+        </div>
+        <aside class="control-card">
+          <h3>Modifica las variables</h3>
+          <div class="control-group">
+            <div class="control-label"><label for="dinamica-masa">Masa (m)</label><output id="dinamica-masa-out">10 kg</output></div>
+            <input id="dinamica-masa" type="range" min="1" max="50" value="10" step="1">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="dinamica-fuerza">Fuerza neta (F)</label><output id="dinamica-fuerza-out">20 N</output></div>
+            <input id="dinamica-fuerza" type="range" min="0" max="100" value="20" step="1">
+          </div>
+          <div class="formula-box">
+            <span>ACELERACIÓN CALCULADA</span>
+            <strong id="dinamica-aceleracion">2.00 <small>m/s²</small></strong>
+            <p id="dinamica-procedimiento">a = F / m = 20 / 10</p>
+          </div>
+          <div class="button-row">
+            <button class="button primary" id="dinamica-start">Iniciar movimiento</button>
+            <button class="button secondary" id="dinamica-pause">Pausar</button>
+            <button class="button ghost" id="dinamica-reset">Reiniciar</button>
+          </div>
+          <div class="readout">
+            <span>Datos del experimento</span>
+            <div class="readout-line"><span>Velocidad actual</span><b id="dinamica-velocidad">0.00 m/s</b></div>
+            <div class="readout-line"><span>Distancia recorrida</span><b id="dinamica-distancia">0.00 m</b></div>
+          </div>
+        </aside>
+      </div>
+      <div class="learning-note">
+        <span class="note-icon">i</span>
+        <p><strong>¿Qué debes observar?</strong> Si aumentas la fuerza y mantienes la masa, aumenta la aceleración. Si aumentas la masa y mantienes la fuerza, la aceleración disminuye. La relación matemática es <strong>a = F / m</strong>.</p>
+      </div>
+    </section>
+
+    <!-- TERCERA LEY -->
+    <section class="panel" id="panel-accion">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow accent">EXPERIMENTO 03</p>
+          <h2>Tercera ley: acción y reacción</h2>
+          <p>Cuando dos cuerpos interactúan, cada uno ejerce sobre el otro una fuerza de igual magnitud y sentido contrario.</p>
+        </div>
+        <span class="law-badge">F₁₂ = −F₂₁</span>
+      </div>
+
+      <div class="experiment-grid">
+        <div class="visual-card">
+          <div class="visual-top"><span>INTERACCIÓN ENTRE DOS CARRITOS</span><span class="live-indicator"><i></i> SIMULACIÓN</span></div>
+          <canvas id="canvas-accion" aria-label="Dos carritos que se separan por fuerzas iguales y opuestas"></canvas>
+          <div class="legend"><span><i class="legend-dot blue"></i> Carrito A</span><span><i class="legend-dot purple"></i> Carrito B</span><span><i class="legend-line orange"></i> Fuerzas opuestas</span></div>
+        </div>
+        <aside class="control-card">
+          <h3>Modifica los objetos</h3>
+          <div class="control-group">
+            <div class="control-label"><label for="accion-masa-a">Masa del carrito A</label><output id="accion-masa-a-out">5 kg</output></div>
+            <input id="accion-masa-a" type="range" min="1" max="30" value="5" step="1">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="accion-masa-b">Masa del carrito B</label><output id="accion-masa-b-out">10 kg</output></div>
+            <input id="accion-masa-b" type="range" min="1" max="30" value="10" step="1">
+          </div>
+          <div class="control-group">
+            <div class="control-label"><label for="accion-fuerza">Fuerza de interacción</label><output id="accion-fuerza-out">20 N</output></div>
+            <input id="accion-fuerza" type="range" min="5" max="60" value="20" step="1">
+          </div>
+          <div class="formula-box">
+            <span>FUERZAS DEL PAR</span>
+            <div class="force-pair"><b id="accion-fa">20 N →</b><b id="accion-fb">← 20 N</b></div>
+            <p>Las fuerzas tienen igual magnitud y sentidos contrarios.</p>
+          </div>
+          <div class="button-row">
+            <button class="button primary" id="accion-start">Iniciar interacción</button>
+            <button class="button secondary" id="accion-pause">Pausar</button>
+            <button class="button ghost" id="accion-reset">Reiniciar</button>
+          </div>
+          <div class="readout">
+            <span>Aceleración de cada carrito</span>
+            <div class="readout-line"><span>Carrito A</span><b id="accion-aa">4.00 m/s²</b></div>
+            <div class="readout-line"><span>Carrito B</span><b id="accion-ab">2.00 m/s²</b></div>
+          </div>
+        </aside>
+      </div>
+      <div class="learning-note">
+        <span class="note-icon">i</span>
+        <p><strong>¿Qué debes observar?</strong> Los carritos se impulsan en sentidos opuestos. Aunque las fuerzas son iguales, sus aceleraciones pueden ser diferentes porque sus masas no necesariamente son iguales. Las fuerzas de acción y reacción actúan sobre cuerpos distintos, por eso no se cancelan entre sí.</p>
+      </div>
+    </section>
+
+    <section class="summary">
+      <p class="eyebrow accent">RESUMEN</p>
+      <h2>Las tres leyes en pocas palabras</h2>
+      <div class="summary-grid">
+        <article><span>01</span><h3>Inercia</h3><p>Sin fuerza neta, la velocidad no cambia.</p></article>
+        <article><span>02</span><h3>Dinámica</h3><p>La fuerza neta produce aceleración: F = m × a.</p></article>
+        <article><span>03</span><h3>Acción y reacción</h3><p>Las fuerzas aparecen en pares iguales y opuestos.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Proyecto escolar de Física · Laboratorio de Newton</footer>
+  <script src="script.js"></script>
+</body>
+</html>
